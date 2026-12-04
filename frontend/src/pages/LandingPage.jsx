@@ -18,10 +18,12 @@ import styles from "./LandingPage.module.css";
  * honour. The one figure with conditions attached, ₹25,000+, carries its
  * footnote directly beneath it.
  *
- * "Get started" and "Sign in" both open the sign-in form, skipping the
- * welcome screen — the same email-and-code flow creates an account or signs
- * into one, and this page has already done the welcoming. The QR at a
- * hotel's desk remains the way a guest actually joins a property.
+ * "Get started" opens the sign-in form directly, skipping the welcome
+ * screen — the visitor has just pressed a "Get started", so a second one
+ * would be redundant. "Sign in" (the nav menu's Member option and the
+ * footer's "Member sign in") opens on the welcome screen instead: the client
+ * wants members to pass through it. The QR at a hotel's desk remains the way
+ * a guest actually joins a property.
  */
 
 const GET_STARTED = { pathname: ROUTES.LOGIN };
@@ -526,7 +528,7 @@ const LandingPage = () => {
             <FooterColumn title="Members">
               <a href="#how" onClick={toSection("how")}>How it works</a>
               <a href="#membership" onClick={toSection("membership")}>Membership tiers</a>
-              <Link to={GET_STARTED} state={SKIP_WELCOME}>Member sign in</Link>
+              <Link to={ROUTES.LOGIN}>Member sign in</Link>
             </FooterColumn>
 
             <FooterColumn title="Hotels">

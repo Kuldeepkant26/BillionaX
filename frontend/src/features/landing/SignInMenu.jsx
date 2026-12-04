@@ -20,9 +20,10 @@ import { ROUTES } from "../../constants/routePaths.js";
 
 const OPTIONS = [
   {
+    // Opens on the Welcome screen, not the form: the client wants members to
+    // pass through "Get started" when they choose to sign in. Only the
+    // landing page's own "Get started" buttons skip it.
     to: ROUTES.LOGIN,
-    // Straight to the form — the landing page has already done the welcoming.
-    state: { started: true },
     title: "Member",
     note: "Your card, coins and bills",
     icon: "M10 2.8a3.4 3.4 0 1 1 0 6.8 3.4 3.4 0 0 1 0-6.8zM3.6 17c.6-3.4 3.2-5.2 6.4-5.2s5.8 1.8 6.4 5.2z",
