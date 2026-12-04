@@ -16,7 +16,7 @@ const esc = (value) =>
 /** Codes are read and retyped by hand, so they are spaced for legibility. */
 export const otpEmailTemplate = (otp, expiresMinutes) => ({
   text:
-    `${otp} is your BillionaX verification code.\n\n` +
+    `${otp} is your Billionax verification code.\n\n` +
     `It expires in ${expiresMinutes} minutes. ` +
     `If you did not try to sign in, you can ignore this email — nobody can use the code without it.\n`,
 

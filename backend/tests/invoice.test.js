@@ -65,7 +65,7 @@ describe("the invoice document", () => {
       purchaseId: oid(),
       hotelId: oid(),
       issuedAt: new Date(),
-      seller: { name: "BillionaX" },
+      seller: { name: "Billionax" },
       buyer: { name: "Grand Palace" },
       lines: [
         { description: "Coin inventory", qty: 10000, unitPricePaise: 100, amountPaise: 1000000 },

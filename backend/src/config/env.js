@@ -64,7 +64,7 @@ export const env = {
     apiKey: process.env.BREVO_API_KEY,
     baseUrl: process.env.BREVO_BASE_URL || "https://api.brevo.com/v3",
     fromAddress: process.env.EMAIL_FROM,
-    fromName: process.env.EMAIL_FROM_NAME || "BillionaX",
+    fromName: process.env.EMAIL_FROM_NAME || "Billionax",
     timeoutMs: toInt(process.env.EMAIL_TIMEOUT_MS, 10_000),
   },
 

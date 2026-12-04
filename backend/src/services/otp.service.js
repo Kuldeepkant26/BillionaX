@@ -26,7 +26,7 @@ export const normalizeIdentifier = (raw, channel) =>
 
 /** What the guest actually reads. */
 const smsMessage = (otp) =>
-  `${otp} is your BillionaX verification code. It expires in ${env.otp.expiresMinutes} minutes. Do not share it with anyone.`;
+  `${otp} is your Billionax verification code. It expires in ${env.otp.expiresMinutes} minutes. Do not share it with anyone.`;
 
 /**
  * Delivery channels. Each takes the normalized identifier and the code.
@@ -45,7 +45,7 @@ const channels = {
     send: async (email, otp) => {
       await sendEmail({
         to: email,
-        subject: `${otp} is your BillionaX verification code`,
+        subject: `${otp} is your Billionax verification code`,
         ...otpEmailTemplate(otp, env.otp.expiresMinutes),
       });
     },

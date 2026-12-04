@@ -163,7 +163,7 @@ Amount paid {{totals.amountPaid}}
 /** Seed values for the branding and copy fields the admin edits as a form. */
 export const DEFAULT_INVOICE_BRANDING = Object.freeze({
   numberPrefix: "BLX",
-  legalName: "BillionaX",
+  legalName: "Billionax",
   address: "",
   taxId: "",
   supportEmail: "",
