@@ -7,7 +7,27 @@
  * that refuse HTML need it, and its absence is a mild spam signal.
  */
 
+import { env } from "../config/env.js";
+
 const BRAND = "#8d4360";
+
+/**
+ * The masthead every email opens with: the logo mark above the wordmark.
+ *
+ * The image is hotlinked from the live site rather than attached inline — a CID
+ * attachment would make every OTP email heavier for no gain. The trade-off is
+ * that most clients block remote images until the reader allows them, so the
+ * `alt` text has to stand alone and the wordmark below stays plain text, never
+ * part of the picture.
+ *
+ * `width`/`height` are HTML attributes, not CSS: Outlook ignores CSS sizing and
+ * would otherwise render the file at its native 265px.
+ *
+ * `suffix` appends to the wordmark line, e.g. " \u00b7 SECURITY".
+ */
+const masthead = (suffix = "") => `<img src="${env.clientUrl}/logo.png" alt="Billionax" width="44" height="42"
+         style="display:block;border:0;outline:none;text-decoration:none;width:44px;height:42px;margin-bottom:16px;" />
+    <div style="font-size:11px;letter-spacing:2.4px;color:${BRAND};font-weight:700;">BILLIONAX${suffix}</div>`;
 
 /** For free text a person typed, such as a hotel's name. */
 const esc = (value) =>
@@ -22,7 +42,7 @@ export const otpEmailTemplate = (otp, expiresMinutes) => ({
 
   html: `<div style="margin:0;padding:32px 16px;background:#f6f4f5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
   <div style="max-width:440px;margin:0 auto;background:#ffffff;border-radius:14px;padding:36px 32px;">
-    <div style="font-size:11px;letter-spacing:2.4px;color:${BRAND};font-weight:700;">BILLIONAX</div>
+    ${masthead()}
 
     <h1 style="margin:18px 0 8px;font-size:21px;line-height:1.3;color:#1a1418;font-weight:600;">
       Your verification code
@@ -65,7 +85,7 @@ export const rebateCreditedEmailTemplate = ({
 
   html: `<div style="margin:0;padding:32px 16px;background:#f6f4f5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
   <div style="max-width:460px;margin:0 auto;background:#ffffff;border-radius:14px;padding:36px 32px;">
-    <div style="font-size:11px;letter-spacing:2.4px;color:${BRAND};font-weight:700;">BILLIONAX</div>
+    ${masthead()}
 
     <h1 style="margin:18px 0 8px;font-size:21px;line-height:1.3;color:#1a1418;font-weight:600;">
       Your coins for ${periodLabel} have arrived
@@ -122,7 +142,7 @@ export const partnerEnquiryEmailTemplate = ({
 
   const html = `<div style="margin:0;padding:32px 16px;background:#f6f4f5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
   <div style="max-width:520px;margin:0 auto;background:#ffffff;border-radius:14px;padding:36px 32px;">
-    <div style="font-size:11px;letter-spacing:2.4px;color:${BRAND};font-weight:700;">BILLIONAX · PARTNER ENQUIRY</div>
+    ${masthead(" · PARTNER ENQUIRY")}
 
     <h1 style="margin:18px 0 6px;font-size:21px;line-height:1.3;color:#1a1418;font-weight:600;">
       ${esc(hotelName)} wants to join
@@ -185,7 +205,7 @@ export const paymentAccountChangedEmailTemplate = ({
 
   const html = `<div style="margin:0;padding:32px 16px;background:#f6f4f5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
   <div style="max-width:500px;margin:0 auto;background:#ffffff;border-radius:14px;padding:36px 32px;">
-    <div style="font-size:11px;letter-spacing:2.4px;color:${BRAND};font-weight:700;">BILLIONAX · SECURITY</div>
+    ${masthead(" · SECURITY")}
 
     <h1 style="margin:18px 0 6px;font-size:21px;line-height:1.3;color:#1a1418;font-weight:600;">
       ${esc(actionLabel)}
