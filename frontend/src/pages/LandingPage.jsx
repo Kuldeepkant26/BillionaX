@@ -29,9 +29,9 @@ import styles from "./LandingPage.module.css";
  * a guest actually joins a property.
  *
  * Two sections play videos the main admin manages under "Website videos":
- * one for members directly below the hero and its figures — the client wants
- * it to be the first thing a visitor meets after the hero — and one for
- * hotels before the partner form. Both frames use the `film` reveal rather
+ * one for members inside the hero, straight under "Free to join · No app to
+ * download" and ahead of the product shot (the client wants it to be the
+ * first thing a visitor meets), and one for hotels before the partner form. Both frames use the `film` reveal rather
  * than the page's ordinary rise. Until a section has a video it shows a
  * drawn placeholder poster.
  */
@@ -359,9 +359,33 @@ const LandingPage = () => {
             </ul>
           </div>
 
+          {/* ---------- members video ----------
+              Straight under the hero's "Free to join · No app to download",
+              ahead of the product shot: the client wants it to be the first
+              thing a visitor meets. A div inside the hero rather than a
+              section of its own, keeping the id, so the footer's "Watch the
+              video" link still lands on it. */}
+          <div id="watch" className="mx-auto mt-24 max-w-[1240px] scroll-mt-20 sm:mt-32">
+            <Heading
+              kicker="For members"
+              sub="What your membership gives you, and how to use it, from the front desk to your bill."
+            >
+              See how Billionax works
+            </Heading>
+
+            {/* data-reveal sits here, on an element present from the first
+                render. The videos arrive later, and the page only collects
+                data-reveal elements once. */}
+            <div className={`mt-14 ${styles.film}`} data-reveal="" style={{ "--reveal-delay": "80ms" }}>
+              <LandingVideos variant="members" videos={videos.data?.members} loading={videosLoading} />
+            </div>
+          </div>
+
           {/* The product shot. The outer box rises in like everything else;
-              the inner one settles from a tilt as it scrolls up the screen. */}
-          <div className={`relative mx-auto mt-16 max-w-[1180px] sm:mt-20 ${styles.stage}`} data-reveal="" style={{ "--reveal-delay": "360ms" }}>
+              the inner one settles from a tilt as it scrolls up the screen.
+              No reveal delay: it now sits below the video, out of the hero's
+              staggered entrance, and is revealed on scroll like a section. */}
+          <div className={`relative mx-auto mt-24 max-w-[1180px] sm:mt-32 ${styles.stage}`} data-reveal="">
             <div className={styles.tilt}>
               <Showcase />
             </div>
@@ -395,25 +419,6 @@ const LandingPage = () => {
               *Indicative annual value based on typical member earning and redemption across participating
               hotels. Actual benefits vary by property, tier and usage.
             </p>
-          </div>
-        </section>
-
-        {/* ---------- members video ---------- */}
-        <section id="watch" className="scroll-mt-20 px-4 pt-28 sm:px-8 sm:pt-36">
-          <div className="mx-auto max-w-[1240px]">
-            <Heading
-              kicker="For members"
-              sub="What your membership gives you, and how to use it, from the front desk to your bill."
-            >
-              See how Billionax works
-            </Heading>
-
-            {/* data-reveal sits here, on an element present from the first
-                render. The videos arrive later, and the page only collects
-                data-reveal elements once. */}
-            <div className={`mt-14 ${styles.film}`} data-reveal="" style={{ "--reveal-delay": "80ms" }}>
-              <LandingVideos variant="members" videos={videos.data?.members} loading={videosLoading} />
-            </div>
           </div>
         </section>
 
