@@ -28,12 +28,12 @@ import styles from "./LandingPage.module.css";
  * wants members to pass through it. The QR at a hotel's desk remains the way
  * a guest actually joins a property.
  *
- * Two sections play videos the main admin manages under "Website videos":
- * one for members inside the hero, straight under "Free to join · No app to
- * download" and ahead of the product shot (the client wants it to be the
- * first thing a visitor meets), and one for hotels before the partner form. Both frames use the `film` reveal rather
- * than the page's ordinary rise. Until a section has a video it shows a
- * drawn placeholder poster.
+ * One section plays the members video the main admin manages under "Website
+ * videos". It sits inside the hero, straight under "Free to join · No app to
+ * download" and ahead of the product shot: the client wants it to be the
+ * first thing a visitor meets. (A hotels video section was removed at the
+ * client's request.) Its frame uses the `film` reveal rather than the page's
+ * ordinary rise. Until it has a video it shows a drawn placeholder poster.
  */
 
 const GET_STARTED = { pathname: ROUTES.LOGIN };
@@ -56,12 +56,10 @@ const toSection = (id) => (e) => {
   el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
 };
 
-// "For hotels" lands on the hotels video, the start of that part of the page.
-// "Partner with us" buttons go further down, straight to the form (#hotels).
 const SECTIONS = [
   { id: "how", label: "How it works" },
   { id: "membership", label: "Membership" },
-  { id: "for-hotels", label: "For hotels" },
+  { id: "hotels", label: "For hotels" },
 ];
 
 const STATS = [
@@ -518,29 +516,13 @@ const LandingPage = () => {
           </div>
         </section>
 
-        {/* ---------- hotels video ---------- */}
-        <section id="for-hotels" className="scroll-mt-20 px-4 pt-28 sm:px-8 sm:pt-36">
-          <div className="mx-auto max-w-[1240px]">
-            <Heading
-              kicker="For hotels"
-              sub="What Billionax is, and what it does for your property and your guests."
-            >
-              Why hotels join Billionax
-            </Heading>
-
-            <div className={`mt-14 ${styles.film}`} data-reveal="" style={{ "--reveal-delay": "80ms" }}>
-              <LandingVideos variant="hotels" videos={videos.data?.hotels} loading={videosLoading} />
-            </div>
-          </div>
-        </section>
-
         {/* ---------- partner form ---------- */}
         <section id="hotels" className="scroll-mt-20 px-4 py-28 sm:px-8 sm:py-36">
           <div className="mx-auto grid max-w-[1240px] items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,540px)] lg:gap-20">
             <div>
               <Heading
                 align="left"
-                kicker="Partner with us"
+                kicker="For hotels"
                 sub="Give your property a members' programme that guests join at your front desk and carry on their phone."
               >
                 An end-to-end loyalty programme for your hotel
@@ -591,7 +573,6 @@ const LandingPage = () => {
             </FooterColumn>
 
             <FooterColumn title="Hotels">
-              <a href="#for-hotels" onClick={toSection("for-hotels")}>Why join Billionax</a>
               <a href="#hotels" onClick={toSection("hotels")}>Partner with us</a>
               <Link to={ROUTES.HOTEL_LOGIN}>Hotel admin &amp; staff sign in</Link>
             </FooterColumn>

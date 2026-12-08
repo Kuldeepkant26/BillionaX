@@ -30,7 +30,8 @@ import { VideoFallback } from "../../features/landing/VideoFallback.jsx";
 import { feedImage, videoPoster } from "../../utils/upload.js";
 
 /**
- * The two video sections on the public landing page.
+ * The video section on the public landing page (members only; the hotels
+ * section was removed at the client's request).
  *
  * Each section is a short ordered list. The first visible video is the one
  * the website's player opens on; the rest form the playlist beside it. A
@@ -50,13 +51,7 @@ const SECTIONS = [
     audience: "MEMBERS",
     variant: "members",
     title: "For members",
-    about: "What Billionax is, and how to use it. Shown after “How it works”.",
-  },
-  {
-    audience: "HOTELS",
-    variant: "hotels",
-    title: "For hotels",
-    about: "Why a hotel should join Billionax. Shown before the partner form.",
+    about: "What Billionax is, and how to use it. Shown under the top of the home page.",
   },
 ];
 
@@ -265,7 +260,7 @@ const AdminLandingVideosPage = () => {
     <div>
       <PageHead
         title="Website videos"
-        subtitle="The two video sections on the public website. Changes show the next time the page is opened."
+        subtitle="The video section on the public website. Changes show the next time the page is opened."
       />
 
       {loading ? (
