@@ -23,6 +23,38 @@
     opacity: 0;
     transform: translateY(26px);
   }
+
+  /*
+   * The film reveal, for the video frame alone.
+   *
+   * The ordinary reveal is a 26px rise. This one also settles out of a slight
+   * scale and lifts its shadow as it lands, so the frame reads as a physical
+   * thing coming to rest rather than a block fading up — the one place on the
+   * page worth the extra weight. Longer and softer than the standard curve
+   * for the same reason.
+   *
+   * It composes with [data-reveal]: the element carries both, and the longer
+   * transition here wins by stylesheet order. Keeping the opacity on the base
+   * rule means a browser that skips this still gets the plain reveal.
+   */
+  .root[data-reveal-ready] .film {
+    transition:
+      opacity 1.15s cubic-bezier(0.16, 0.84, 0.28, 1),
+      transform 1.15s cubic-bezier(0.16, 0.84, 0.28, 1),
+      filter 1.15s cubic-bezier(0.16, 0.84, 0.28, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .root[data-reveal-ready] .film:not([data-shown]) {
+    transform: translateY(44px) scale(0.955);
+    /* A drop-shadow, not box-shadow: the frame's own shadow is inside the
+       component, and this has to sit under whatever shape it renders. */
+    filter: drop-shadow(0 10px 20px rgba(15, 13, 10, 0));
+  }
+
+  .root[data-reveal-ready] .film[data-shown] {
+    filter: drop-shadow(0 26px 50px rgba(15, 13, 10, 0.16));
+  }
 }
 
 /*

@@ -29,8 +29,11 @@ import styles from "./LandingPage.module.css";
  * a guest actually joins a property.
  *
  * Two sections play videos the main admin manages under "Website videos":
- * one for members after "How it works", one for hotels before the partner
- * form. Until a section has a video it shows a drawn placeholder poster.
+ * one for members directly below the hero and its figures — the client wants
+ * it to be the first thing a visitor meets after the hero — and one for
+ * hotels before the partner form. Both frames use the `film` reveal rather
+ * than the page's ordinary rise. Until a section has a video it shows a
+ * drawn placeholder poster.
  */
 
 const GET_STARTED = { pathname: ROUTES.LOGIN };
@@ -395,6 +398,25 @@ const LandingPage = () => {
           </div>
         </section>
 
+        {/* ---------- members video ---------- */}
+        <section id="watch" className="scroll-mt-20 px-4 pt-28 sm:px-8 sm:pt-36">
+          <div className="mx-auto max-w-[1240px]">
+            <Heading
+              kicker="For members"
+              sub="What your membership gives you, and how to use it, from the front desk to your bill."
+            >
+              See how Billionax works
+            </Heading>
+
+            {/* data-reveal sits here, on an element present from the first
+                render. The videos arrive later, and the page only collects
+                data-reveal elements once. */}
+            <div className={`mt-14 ${styles.film}`} data-reveal="" style={{ "--reveal-delay": "80ms" }}>
+              <LandingVideos variant="members" videos={videos.data?.members} loading={videosLoading} />
+            </div>
+          </div>
+        </section>
+
         {/* ---------- how it works ---------- */}
         <section id="how" className="scroll-mt-20 px-4 pt-28 sm:px-8 sm:pt-36">
           <div className="mx-auto max-w-[1240px]">
@@ -423,25 +445,6 @@ const LandingPage = () => {
                 </li>
               ))}
             </ol>
-          </div>
-        </section>
-
-        {/* ---------- members video ---------- */}
-        <section id="watch" className="scroll-mt-20 px-4 pt-28 sm:px-8 sm:pt-36">
-          <div className="mx-auto max-w-[1240px]">
-            <Heading
-              kicker="For members"
-              sub="What your membership gives you, and how to use it, from the front desk to your bill."
-            >
-              See how Billionax works
-            </Heading>
-
-            {/* data-reveal sits here, on an element present from the first
-                render. The videos arrive later, and the page only collects
-                data-reveal elements once. */}
-            <div className="mt-14" data-reveal="" style={{ "--reveal-delay": "80ms" }}>
-              <LandingVideos variant="members" videos={videos.data?.members} loading={videosLoading} />
-            </div>
           </div>
         </section>
 
@@ -520,7 +523,7 @@ const LandingPage = () => {
               Why hotels join Billionax
             </Heading>
 
-            <div className="mt-14" data-reveal="" style={{ "--reveal-delay": "80ms" }}>
+            <div className={`mt-14 ${styles.film}`} data-reveal="" style={{ "--reveal-delay": "80ms" }}>
               <LandingVideos variant="hotels" videos={videos.data?.hotels} loading={videosLoading} />
             </div>
           </div>
