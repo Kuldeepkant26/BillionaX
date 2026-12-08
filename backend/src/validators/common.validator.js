@@ -13,6 +13,8 @@ import {
   INVOICE_KIND_VALUES,
   ENQUIRY_STATUS_VALUES,
   ENQUIRY_ROOM_BANDS,
+  LANDING_VIDEO_AUDIENCE_VALUES,
+  MAX_LANDING_VIDEOS_PER_AUDIENCE,
 } from "../config/constants.js";
 
 export const objectIdParam = (name) =>
@@ -908,4 +910,59 @@ export const enquiryFilterRules = [
 
 export const enquiryUpdateRules = [
   body("status").isIn(ENQUIRY_STATUS_VALUES).withMessage("Unknown status"),
+];
+
+/* ---- landing page videos ---------------------------------------------- */
+
+/**
+ * The shared field rules. Ownership of the URLs (our account, the landing
+ * folder, the right resource type) is checked in landingVideo.service, which
+ * has to parse them anyway. These rules check only the shape.
+ */
+const landingVideoFields = [
+  body("title")
+    .optional()
+    .isString()
+    .trim()
+    .isLength({ min: 2, max: 120 })
+    .withMessage("Enter a title of 2 to 120 characters"),
+  body("description")
+    .optional()
+    .isString()
+    .trim()
+    .isLength({ max: 400 })
+    .withMessage("Keep the description under 400 characters"),
+  body("videoUrl")
+    .optional({ values: "falsy" })
+    .isURL({ protocols: ["https"], require_protocol: true })
+    .withMessage("Upload the video again"),
+  // "" clears the cover on an edit, so falsy values skip the URL check.
+  body("posterUrl")
+    .optional({ values: "falsy" })
+    .isURL({ protocols: ["https"], require_protocol: true })
+    .withMessage("Upload the cover image again"),
+  body("duration").optional({ values: "falsy" }).isString().trim().isLength({ max: 12 }),
+  body("isActive").optional().isBoolean().withMessage("Invalid value").toBoolean(),
+];
+
+export const landingVideoCreateRules = [
+  body("audience").isIn(LANDING_VIDEO_AUDIENCE_VALUES).withMessage("Choose a section"),
+  body("title").exists({ values: "falsy" }).withMessage("Enter a title"),
+  body("videoUrl").exists({ values: "falsy" }).withMessage("Upload a video"),
+  ...landingVideoFields,
+];
+
+// No audience: a video stays in the section it was created in.
+export const landingVideoUpdateRules = landingVideoFields;
+
+export const landingVideoReorderRules = [
+  body("audience").isIn(LANDING_VIDEO_AUDIENCE_VALUES).withMessage("Choose a section"),
+  body("ids").isArray({ min: 1, max: MAX_LANDING_VIDEOS_PER_AUDIENCE }),
+  body("ids.*").isMongoId().withMessage("Invalid id"),
+];
+
+// Bounded: an upload form produces at most a few unsaved files.
+export const landingVideoDiscardRules = [
+  body("urls").isArray({ min: 1, max: 10 }),
+  body("urls.*").isString().isLength({ max: 500 }),
 ];

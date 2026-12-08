@@ -141,3 +141,23 @@ export const listEnquiries = (params) => api.get("/admin/enquiries", { params })
 export const newEnquiryCount = () => api.get("/admin/enquiries/new-count").then(unwrap);
 export const updateEnquiry = (id, payload) =>
   api.patch(`/admin/enquiries/${id}`, payload).then(unwrap);
+
+/* ---- landing page videos ---------------------------------------------- */
+
+/** { items, maxPerSection }: every video in both sections, hidden ones too. */
+export const listLandingVideos = () => api.get("/admin/landing-videos").then(unwrap);
+export const createLandingVideoUpload = () =>
+  api.post("/admin/landing-videos/video-upload").then(unwrap);
+export const createLandingCoverUpload = () =>
+  api.post("/admin/landing-videos/cover-upload").then(unwrap);
+export const createLandingVideo = (payload) =>
+  api.post("/admin/landing-videos", payload).then(unwrap);
+export const updateLandingVideo = (id, payload) =>
+  api.patch(`/admin/landing-videos/${id}`, payload).then(unwrap);
+export const deleteLandingVideo = (id) => api.delete(`/admin/landing-videos/${id}`).then(unwrap);
+/** `ids` is the whole section in its new order. */
+export const reorderLandingVideos = (audience, ids) =>
+  api.post("/admin/landing-videos/reorder", { audience, ids }).then(unwrap);
+/** Deletes uploads that were never saved. The server keeps any a row uses. */
+export const discardLandingUploads = (urls) =>
+  api.post("/admin/landing-videos/discard", { urls }).then(unwrap);

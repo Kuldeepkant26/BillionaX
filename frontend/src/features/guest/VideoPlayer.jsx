@@ -31,12 +31,24 @@ const parseClock = (label) => {
   return parts.reduce((total, n) => total * 60 + n, 0);
 };
 
-export const VideoPlayer = ({ src, poster, title, fallbackDuration }) => {
+/**
+ * `startMuted` and `autoPlay` exist for the landing page. There a visitor
+ * clicks play on purpose and expects sound, and picking a video from the
+ * playlist should start it. The guest app keeps the defaults.
+ */
+export const VideoPlayer = ({
+  src,
+  poster,
+  title,
+  fallbackDuration,
+  startMuted = true,
+  autoPlay = false,
+}) => {
   const videoRef = useRef(null);
   const hideTimer = useRef(null);
 
   const [playing, setPlaying] = useState(false);
-  const [muted, setMuted] = useState(true);
+  const [muted, setMuted] = useState(startMuted);
   const [time, setTime] = useState(0);
   // Seeded from the duration the manager's upload measured, so the readout is
   // right from the first paint instead of showing 0:00 until metadata lands.
@@ -65,6 +77,13 @@ export const VideoPlayer = ({ src, poster, title, fallbackDuration }) => {
   // Only the unmount cleanup needs an effect; a stray timer would call
   // setState on a component that is gone.
   useEffect(() => () => clearTimeout(hideTimer.current), []);
+
+  // Runs once, on mount. A caller that wants a different video remounts the
+  // player with a new key. If the browser refuses (an autoplay policy), the
+  // poster and its play button stay up, as they would without autoPlay.
+  useEffect(() => {
+    if (autoPlay) videoRef.current?.play().catch(() => {});
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const toggle = () => {
     const el = videoRef.current;

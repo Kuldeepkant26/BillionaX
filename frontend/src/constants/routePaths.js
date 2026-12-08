@@ -56,6 +56,7 @@ export const ROUTES = {
   ADMIN_ENQUIRIES: "/admin/enquiries",
   ADMIN_SETTINGS: "/admin/settings",
   ADMIN_FEED: "/admin/feed",
+  ADMIN_WEBSITE_VIDEOS: "/admin/website-videos",
   ADMIN_SUPPORT: "/admin/support",
   ADMIN_SUPPORT_THREAD: "/admin/support/:userId",
 };

@@ -1,0 +1,244 @@
+/*
+ * The placeholder title card for an empty landing video section.
+ *
+ * Fixed dark colours, not theme tokens: it stands in for a video frame, which
+ * is dark in every theme, and tokens would flip it with the page. Only the
+ * accent comes from the theme, so the dusk is gold on Champagne and coral on
+ * Coral, as on the Welcome screen.
+ *
+ * Everything is sized in cqw against the poster's own width, so the layout
+ * scales as one picture. A font size has a px floor where cqw alone would get
+ * too small to read in a phone-width column.
+ */
+
+.poster {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  container-type: inline-size;
+  background: #0b0a0c;
+  isolation: isolate;
+}
+
+/* Dusk: a cold sky settling into a horizon lit in the accent's hue. */
+.sky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 55% at 72% 88%, color-mix(in oklab, var(--acc) 62%, #ffd9a8) 0%, transparent 70%),
+    linear-gradient(
+      180deg,
+      #101216 0%,
+      #1a1c24 34%,
+      color-mix(in oklab, var(--acc) 24%, #2a2229) 70%,
+      color-mix(in oklab, var(--acc) 52%, #6b4029) 100%
+    );
+}
+
+.skyline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 34%;
+}
+
+.far {
+  fill: color-mix(in oklab, var(--acc) 22%, #1e1a1f);
+  opacity: 0.85;
+}
+
+.near {
+  fill: #0d0c0f;
+}
+
+.lights {
+  fill: color-mix(in oklab, var(--acc) 55%, #ffe7c2);
+}
+
+/* The illustration's box: the right half, standing on the bottom edge. */
+.art {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 56%;
+}
+
+/*
+ * Darkens the left side so the copy reads against any accent. Overhangs by
+ * 2px: an edge that lands exactly on the poster's border can show a hairline
+ * seam in Safari.
+ */
+.scrim {
+  position: absolute;
+  inset: -2px auto -2px -2px;
+  width: 66%;
+  background: linear-gradient(90deg, rgba(8, 7, 9, 0.86) 0%, rgba(8, 7, 9, 0.6) 48%, transparent 100%);
+}
+
+/* ---- copy ---------------------------------------------------------------- */
+
+.copy {
+  position: absolute;
+  left: 6.5cqw;
+  bottom: 9cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 46cqw;
+  color: #f5f1e8;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: max(5px, 0.7cqw);
+  padding: max(4px, 0.55cqw) max(9px, 1.25cqw);
+  border: 1px solid rgba(245, 241, 232, 0.28);
+  border-radius: 999px;
+  background: rgba(245, 241, 232, 0.08);
+  backdrop-filter: blur(6px);
+  font-size: max(9.5px, 1.2cqw);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/*
+ * Every accent on this dark ground is mixed toward a light warm tone. On a
+ * light theme --acc is tuned for white, and MONO is near-black, so the raw
+ * value would vanish here. The 45% mix keeps every preset readable on black.
+ */
+.chip svg {
+  width: max(11px, 1.4cqw);
+  height: max(11px, 1.4cqw);
+  color: color-mix(in oklab, var(--acc) 45%, #f6e7c6);
+}
+
+.title {
+  margin-top: max(10px, 1.9cqw);
+  font-family: var(--font-display);
+  font-size: max(19px, 4.6cqw);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+
+.sub {
+  margin-top: max(6px, 1cqw);
+  font-size: max(12px, 1.7cqw);
+  line-height: 1.35;
+  color: rgba(245, 241, 232, 0.72);
+}
+
+/* A phone-width column has room for the chip and the title only. */
+@container (max-width: 420px) {
+  .sub {
+    display: none;
+  }
+  .copy {
+    max-width: 52cqw;
+  }
+}
+
+/* ---- MEMBERS: two cards ---------------------------------------------------- */
+
+.cards {
+  position: absolute;
+  left: 18%;
+  bottom: 23%;
+  width: 62%;
+  animation: float 7s ease-in-out infinite;
+}
+
+/* The pool of shadow the cards cast on the city below them. */
+.cardsShadow {
+  position: absolute;
+  left: 8%;
+  right: 4%;
+  bottom: -14%;
+  height: 22%;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.7);
+  filter: blur(14px);
+}
+
+.cardBack,
+.cardFront {
+  position: relative;
+  border-radius: 6.5%/10.3%;
+  box-shadow: 0 1.6cqw 3.2cqw -0.8cqw rgba(0, 0, 0, 0.75);
+}
+
+.cardBack {
+  position: absolute;
+  inset: 0;
+  transform: translate(22%, -26%) rotate(9deg) scale(0.9);
+  filter: brightness(0.6);
+}
+
+.cardFront {
+  transform: rotate(-7deg);
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-0.6cqw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cards {
+    animation: none;
+  }
+}
+
+/* ---- HOTELS: the tower ----------------------------------------------------- */
+
+.tower {
+  position: absolute;
+  right: 8%;
+  bottom: 0;
+  height: 92%;
+  width: auto;
+  max-width: 92%;
+}
+
+.glowStop {
+  stop-color: color-mix(in oklab, var(--acc) 60%, #ffd9a8);
+}
+
+.mast {
+  fill: color-mix(in oklab, var(--acc) 50%, #2a2629);
+}
+
+.edge {
+  fill: rgba(255, 255, 255, 0.12);
+}
+
+.stars {
+  fill: color-mix(in oklab, var(--acc) 70%, #ffe7c2);
+}
+
+.lit {
+  fill: color-mix(in oklab, var(--acc) 45%, #ffe2b0);
+}
+
+.dark {
+  fill: #19181c;
+}
+
+.canopy {
+  fill: color-mix(in oklab, var(--acc) 55%, #f6e7c6);
+}
+
+.doors {
+  fill: color-mix(in oklab, var(--acc) 40%, #ffe9c4);
+}

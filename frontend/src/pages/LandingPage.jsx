@@ -6,6 +6,9 @@ import { ScaledCard } from "../features/landing/ScaledCard.jsx";
 import { Showcase } from "../features/landing/Showcase.jsx";
 import { PartnerEnquiry } from "../features/landing/PartnerEnquiry.jsx";
 import { SignInMenu } from "../features/landing/SignInMenu.jsx";
+import { LandingVideos } from "../features/landing/LandingVideos.jsx";
+import { publicLandingVideos } from "../api/auth.api.js";
+import { useAsync } from "../hooks/useAsync.js";
 import styles from "./LandingPage.module.css";
 
 /**
@@ -24,6 +27,10 @@ import styles from "./LandingPage.module.css";
  * footer's "Member sign in") opens on the welcome screen instead: the client
  * wants members to pass through it. The QR at a hotel's desk remains the way
  * a guest actually joins a property.
+ *
+ * Two sections play videos the main admin manages under "Website videos":
+ * one for members after "How it works", one for hotels before the partner
+ * form. Until a section has a video it shows a drawn placeholder poster.
  */
 
 const GET_STARTED = { pathname: ROUTES.LOGIN };
@@ -46,10 +53,12 @@ const toSection = (id) => (e) => {
   el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
 };
 
+// "For hotels" lands on the hotels video, the start of that part of the page.
+// "Partner with us" buttons go further down, straight to the form (#hotels).
 const SECTIONS = [
   { id: "how", label: "How it works" },
   { id: "membership", label: "Membership" },
-  { id: "hotels", label: "For hotels" },
+  { id: "for-hotels", label: "For hotels" },
 ];
 
 const STATS = [
@@ -188,6 +197,12 @@ const LandingPage = () => {
 
   const rootRef = useRef(null);
   const [scrolled, setScrolled] = useState(false);
+
+  // Both sections' videos in one request. Not fetched for a signed-in user,
+  // who is redirected below. A failed request shows the placeholders: the
+  // page still works without its videos.
+  const videos = useAsync(publicLandingVideos, [], { immediate: !isAuthenticated });
+  const videosLoading = videos.loading && !videos.error;
 
   // The nav is transparent over the hero and frosts once the page moves under it.
   useEffect(() => {
@@ -411,6 +426,25 @@ const LandingPage = () => {
           </div>
         </section>
 
+        {/* ---------- members video ---------- */}
+        <section id="watch" className="scroll-mt-20 px-4 pt-28 sm:px-8 sm:pt-36">
+          <div className="mx-auto max-w-[1240px]">
+            <Heading
+              kicker="For members"
+              sub="What your membership gives you, and how to use it, from the front desk to your bill."
+            >
+              See how Billionax works
+            </Heading>
+
+            {/* data-reveal sits here, on an element present from the first
+                render. The videos arrive later, and the page only collects
+                data-reveal elements once. */}
+            <div className="mt-14" data-reveal="" style={{ "--reveal-delay": "80ms" }}>
+              <LandingVideos variant="members" videos={videos.data?.members} loading={videosLoading} />
+            </div>
+          </div>
+        </section>
+
         {/* ---------- tiers ---------- */}
         <section id="membership" className="scroll-mt-20 px-4 pt-28 sm:px-8 sm:pt-36">
           <div className="mx-auto max-w-[1240px]">
@@ -476,13 +510,29 @@ const LandingPage = () => {
           </div>
         </section>
 
-        {/* ---------- for hotels ---------- */}
+        {/* ---------- hotels video ---------- */}
+        <section id="for-hotels" className="scroll-mt-20 px-4 pt-28 sm:px-8 sm:pt-36">
+          <div className="mx-auto max-w-[1240px]">
+            <Heading
+              kicker="For hotels"
+              sub="What Billionax is, and what it does for your property and your guests."
+            >
+              Why hotels join Billionax
+            </Heading>
+
+            <div className="mt-14" data-reveal="" style={{ "--reveal-delay": "80ms" }}>
+              <LandingVideos variant="hotels" videos={videos.data?.hotels} loading={videosLoading} />
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- partner form ---------- */}
         <section id="hotels" className="scroll-mt-20 px-4 py-28 sm:px-8 sm:py-36">
           <div className="mx-auto grid max-w-[1240px] items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,540px)] lg:gap-20">
             <div>
               <Heading
                 align="left"
-                kicker="For hotels"
+                kicker="Partner with us"
                 sub="Give your property a members' programme that guests join at your front desk and carry on their phone."
               >
                 An end-to-end loyalty programme for your hotel
@@ -527,11 +577,13 @@ const LandingPage = () => {
 
             <FooterColumn title="Members">
               <a href="#how" onClick={toSection("how")}>How it works</a>
+              <a href="#watch" onClick={toSection("watch")}>Watch the video</a>
               <a href="#membership" onClick={toSection("membership")}>Membership tiers</a>
               <Link to={ROUTES.LOGIN}>Member sign in</Link>
             </FooterColumn>
 
             <FooterColumn title="Hotels">
+              <a href="#for-hotels" onClick={toSection("for-hotels")}>Why join Billionax</a>
               <a href="#hotels" onClick={toSection("hotels")}>Partner with us</a>
               <Link to={ROUTES.HOTEL_LOGIN}>Hotel admin &amp; staff sign in</Link>
             </FooterColumn>

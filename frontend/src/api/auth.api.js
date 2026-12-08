@@ -9,5 +9,7 @@ export const logout = () => api.post("/auth/logout").then(unwrap);
 export const me = () => api.get("/auth/me").then(unwrap);
 export const publicHotel = (slug) => api.get(`/public/hotels/${slug}`).then(unwrap);
 export const publicConfig = () => api.get("/public/config").then(unwrap);
+/** The landing page's video sections: { members, hotels }, live videos only. */
+export const publicLandingVideos = () => api.get("/public/landing-videos").then(unwrap);
 /** A hotel asking to join the network, from the landing page. */
 export const sendPartnerEnquiry = (payload) => api.post("/public/enquiries", payload).then(unwrap);

@@ -14,6 +14,7 @@ import * as supportService from "../services/support.service.js";
 import * as invoiceService from "../services/invoice.service.js";
 import * as invoiceTemplateService from "../services/invoiceTemplate.service.js";
 import * as enquiryService from "../services/enquiry.service.js";
+import * as landingVideoService from "../services/landingVideo.service.js";
 
 export const dashboard = asyncHandler(async (req, res) => {
   const data = await reportService.adminDashboard();
@@ -546,4 +547,49 @@ export const updateEnquiry = asyncHandler(async (req, res) => {
     actingUserId: req.user._id,
   });
   res.status(200).json(new ApiResponse(200, { enquiry }, "Enquiry updated"));
+});
+
+// ---- landing page videos ----
+
+export const listLandingVideos = asyncHandler(async (req, res) => {
+  const data = await landingVideoService.listAll();
+  res.status(200).json(new ApiResponse(200, data));
+});
+
+/**
+ * Signatures for the two upload types. Two routes rather than a query flag,
+ * as for hotel content: the resource type picks the Cloudinary endpoint and
+ * how the file is deleted later, so a video can never be signed as an image.
+ */
+export const createLandingVideoUpload = asyncHandler(async (req, res) => {
+  res.status(200).json(new ApiResponse(200, landingVideoService.createUpload("video")));
+});
+
+export const createLandingCoverUpload = asyncHandler(async (req, res) => {
+  res.status(200).json(new ApiResponse(200, landingVideoService.createUpload("image")));
+});
+
+export const createLandingVideo = asyncHandler(async (req, res) => {
+  const video = await landingVideoService.createVideo(req.body, req.user._id);
+  res.status(201).json(new ApiResponse(201, { video }, "Video added"));
+});
+
+export const updateLandingVideo = asyncHandler(async (req, res) => {
+  const video = await landingVideoService.updateVideo(req.params.videoId, req.body, req.user._id);
+  res.status(200).json(new ApiResponse(200, { video }, "Video updated"));
+});
+
+export const deleteLandingVideo = asyncHandler(async (req, res) => {
+  await landingVideoService.deleteVideo(req.params.videoId);
+  res.status(200).json(new ApiResponse(200, null, "Video deleted"));
+});
+
+export const reorderLandingVideos = asyncHandler(async (req, res) => {
+  const data = await landingVideoService.reorder(req.body.audience, req.body.ids);
+  res.status(200).json(new ApiResponse(200, data, "Order saved"));
+});
+
+export const discardLandingUploads = asyncHandler(async (req, res) => {
+  const data = await landingVideoService.discardUploads(req.body.urls);
+  res.status(200).json(new ApiResponse(200, data));
 });

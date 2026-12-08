@@ -31,6 +31,10 @@ import {
   invoiceFilterRules,
   enquiryFilterRules,
   enquiryUpdateRules,
+  landingVideoCreateRules,
+  landingVideoUpdateRules,
+  landingVideoReorderRules,
+  landingVideoDiscardRules,
 } from "../validators/common.validator.js";
 
 const router = Router();
@@ -192,6 +196,41 @@ router.patch(
   enquiryUpdateRules,
   validate,
   adminController.updateEnquiry
+);
+
+/* ---- landing page videos ---------------------------------------------- */
+
+// The literal paths are registered before /landing-videos/:videoId, so
+// "upload", "reorder" and "discard" are never read as ids (the same ordering
+// trap as /hotels/cities above).
+router.get("/landing-videos", adminController.listLandingVideos);
+router.post("/landing-videos/video-upload", adminController.createLandingVideoUpload);
+router.post("/landing-videos/cover-upload", adminController.createLandingCoverUpload);
+router.post(
+  "/landing-videos/reorder",
+  landingVideoReorderRules,
+  validate,
+  adminController.reorderLandingVideos
+);
+router.post(
+  "/landing-videos/discard",
+  landingVideoDiscardRules,
+  validate,
+  adminController.discardLandingUploads
+);
+router.post("/landing-videos", landingVideoCreateRules, validate, adminController.createLandingVideo);
+router.patch(
+  "/landing-videos/:videoId",
+  objectIdParam("videoId"),
+  landingVideoUpdateRules,
+  validate,
+  adminController.updateLandingVideo
+);
+router.delete(
+  "/landing-videos/:videoId",
+  objectIdParam("videoId"),
+  validate,
+  adminController.deleteLandingVideo
 );
 
 /* ---- support inbox ---------------------------------------------------- */

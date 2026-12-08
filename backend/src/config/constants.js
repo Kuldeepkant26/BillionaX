@@ -398,3 +398,24 @@ export const ENQUIRY_STATUS_VALUES = Object.values(ENQUIRY_STATUS);
  * the bands are the answer, there is nothing to translate them into.
  */
 export const ENQUIRY_ROOM_BANDS = Object.freeze(["1-25", "26-75", "76-150", "150+"]);
+
+/**
+ * The two video sections on the public landing page, each managed from the
+ * admin panel's "Website videos" screen.
+ *
+ * MEMBERS sits under "How it works": what Billionax is and how a guest uses
+ * it. HOTELS opens the hotels part of the page: why a property should join.
+ */
+export const LANDING_VIDEO_AUDIENCES = Object.freeze({
+  MEMBERS: "MEMBERS",
+  HOTELS: "HOTELS",
+});
+
+export const LANDING_VIDEO_AUDIENCE_VALUES = Object.values(LANDING_VIDEO_AUDIENCES);
+
+/**
+ * Videos per section. The landing page sends every live one to every visitor,
+ * so the list has a ceiling. Six fills the playlist beside the player without
+ * it scrolling.
+ */
+export const MAX_LANDING_VIDEOS_PER_AUDIENCE = 6;

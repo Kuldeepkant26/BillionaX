@@ -73,6 +73,7 @@ const AdminPaymentsPage = lazy(() => import("../pages/admin/AdminPaymentsPage.js
 const AdminInvoicesPage = lazy(() => import("../pages/admin/AdminInvoicesPage.jsx"));
 const AdminEnquiriesPage = lazy(() => import("../pages/admin/AdminEnquiriesPage.jsx"));
 const AdminFeedPage = lazy(() => import("../pages/admin/AdminFeedPage.jsx"));
+const AdminLandingVideosPage = lazy(() => import("../pages/admin/AdminLandingVideosPage.jsx"));
 const AdminSupportPage = lazy(() => import("../pages/admin/AdminSupportPage.jsx"));
 
 const lazyEl = (node) => <Suspense fallback={<Loading />}>{node}</Suspense>;
@@ -315,6 +316,7 @@ const router = createBrowserRouter([
       { path: "hotels/:hotelId", element: lazyEl(<HotelDetailPage />) },
       { path: "guests", element: lazyEl(<GuestsPage />) },
       { path: "feed", element: lazyEl(<AdminFeedPage />) },
+      { path: "website-videos", element: lazyEl(<AdminLandingVideosPage />) },
       // One page for both the thread list and an open conversation: ?guestId
       // would have worked, but a path makes a thread linkable from an email.
       { path: "support", element: lazyEl(<AdminSupportPage />) },

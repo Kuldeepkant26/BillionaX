@@ -51,6 +51,15 @@ const NAV = [
     icon: "M6.5 3.2h10.3a1 1 0 0 1 1 1v9.3M3.2 6.5v9.8a1 1 0 0 0 1 1h9.8a1 1 0 0 0 1-1V6.5a1 1 0 0 0-1-1H4.2a1 1 0 0 0-1 1zm2.1 8.4 2.8-3.1 1.9 2 1.7-1.8 1.6 1.7",
   },
   {
+    // Beside Feed: both are content the admin publishes. These two sections
+    // are on the public website, not in the guest app.
+    to: ROUTES.ADMIN_WEBSITE_VIDEOS,
+    label: "Website videos",
+    // A play button cut out of a screen. The triangle winds the opposite way
+    // to the frame, so it renders as a hole under either fill rule.
+    icon: "M3 4.5h14A1.5 1.5 0 0 1 18.5 6v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 14V6A1.5 1.5 0 0 1 3 4.5zM8 7.5v5l4.5-2.5z",
+  },
+  {
     to: ROUTES.ADMIN_ADMINS,
     label: "Administrators",
     icon: "M7 3.5a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm7 1a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM1.5 17c.5-3 2.7-5.2 5.5-5.2S12 14 12.5 17zm12.2 0c-.3-1.8-1-3.3-2.1-4.4.7-.3 1.5-.4 2.4-.4 2.2 0 3.8 1.6 4.2 4.8z",

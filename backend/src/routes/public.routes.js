@@ -8,6 +8,7 @@ import { CONTENT_KINDS } from "../config/constants.js";
 import { env } from "../config/env.js";
 import { getSettings } from "../services/settings.service.js";
 import { createEnquiry, notifyEnquiry } from "../services/enquiry.service.js";
+import { listPublic as listLandingVideos } from "../services/landingVideo.service.js";
 import { logger } from "../utils/logger.js";
 import { enquiryLimiter } from "../middlewares/rateLimiter.middleware.js";
 import { validate } from "../middlewares/validate.middleware.js";
@@ -46,6 +47,19 @@ router.get(
         otpChannel: env.otp.channel,
       })
     );
+  })
+);
+
+/**
+ * The landing page's two video sections: { members, hotels }, live videos
+ * only, in the admin's order. An empty section makes the page show its
+ * placeholder image instead.
+ */
+router.get(
+  "/landing-videos",
+  asyncHandler(async (req, res) => {
+    const data = await listLandingVideos();
+    res.status(200).json(new ApiResponse(200, data));
   })
 );
 
